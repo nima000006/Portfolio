@@ -39,6 +39,13 @@ export default function Resume() {
           <p className="mt-3 text-slate-300">BSc in Civil Engineering</p>
           <p className="mt-1 text-slate-300">Islamic Azad University, Qazvin · 2014</p>
         </article>
+        <article className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+          <h2 className="text-2xl font-semibold">Technical Skills</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-slate-300">
+            <strong>AI-assisted frontend engineering:</strong>{" "}
+            Use AI coding assistants to trace React and Next.js data flows, debug REST API integrations, and draft TypeScript changes. Review diffs, run type checks, and smoke-test key flows in the browser. Write Markdown READMEs covering local setup, API integration, and test steps.
+          </p>
+        </article>
       </div>
       <Link to="/portfolio" className="mt-6 inline-block text-emerald-300 underline underline-offset-4">
         View projects and public work

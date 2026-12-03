@@ -4,7 +4,8 @@
       "review/frontend-case-studies": false,
       "review/portfolio-cv-sync": false,
       "review/portfolio-real-work": false,
-      "review/samim-demo-links": false
+      "review/samim-demo-links": false,
+      "review/portfolio-ai-documentation": false
     }
   },
   "rewrites": [
