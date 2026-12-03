@@ -23,6 +23,8 @@ function SlideBar() {
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}
+            aria-label="Open navigation"
+            aria-expanded={isOpen}
             className="fixed top-4 left-4 z-50 bg-gray-800 text-gray-300 p-3 rounded-md lg:hidden"
           >
             <span className="block w-6 h-1 bg-gray-300 mb-1"></span>
@@ -51,6 +53,7 @@ function SlideBar() {
               <li key={item.path} className="w-full mt-1">
                 <NavLink
                   to={item.path}
+                  end={item.path === "/"}
                   className={({ isActive }) =>
                     `py-2 rounded w-full flex justify-center items-center transition-all duration-300 ${
                       isActive ? "bg-gray-700 text-theme" : "hover:bg-gray-700"

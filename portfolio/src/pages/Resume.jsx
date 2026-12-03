@@ -1,4 +1,4 @@
-import { FaDownload } from "react-icons/fa";
+import { Link } from "react-router";
 import BoxResume from "../component/BoxResume";
 import ChildBoxResume from "../component/ChildBoxResume";
 import DynamicTitle from "../component/DynamicTitle";
@@ -8,7 +8,7 @@ import AnimateNextPage from "../component/AnimateNextPage";
 function Resume() {
   return (
     <div className="relative bg-slate-900 w-full px-3 lg:px-10 pb-10">
-      <DynamicTitle title={"Resume"} backText={"SUMMMARY"} />
+      <DynamicTitle title={"Resume"} backText={"SUMMARY"} />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 p-6 mt-12 z-20 relative">
         <BoxResume title="My Experience">
           <ChildBoxResume
@@ -32,13 +32,12 @@ function Resume() {
         </BoxResume>
       </div>
       <SkillsProgressBar />
-          <a
-              target="_blank"
-        href="https://dsaenmqzgnuhscrxqsoh.supabase.co/storage/v1/object/public/CV/nima-chehreh-latest-CV.pdf?t=2025-01-13T20%3A44%3A05.821Z"
-        className="text-slate-300 w-fit z-20 relative border border-slate-300 transition-all duration-300 hover:bg-slate-800 hover:border-slate-800 p-3 font-medium flex flex-nowrap rounded-3xl items-center"
+      <Link
+        to="/portfolio"
+        className="relative z-20 flex w-fit rounded border border-slate-300 p-3 font-medium text-slate-300 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        Download CV <FaDownload className="mx-2" />
-      </a>
+        View selected case studies
+      </Link>
       <AnimateNextPage href={"/portfolio"} />
     </div>
   );

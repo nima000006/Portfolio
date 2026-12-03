@@ -1,41 +1,37 @@
 import { NavLink } from "react-router";
-import Typewriter from "typewriter-effect";
-import AnimateNextPage from "../component/AnimateNextPage";
-import { createPortal } from "react-dom";
 
 function Home() {
+  const buttonClass =
+    "rounded-md border px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300";
+
   return (
-    <div className="relative bg-hero-pattern-home bg-cover text-center bg-center bg-no-repeat h-full min-h-screen w-full flex flex-col items-center justify-center">
-      <div className="absolute inset-0 bg-slate-900 opacity-80 z-10"></div>
-      <p className="text-gray-300 z-20 font-bold text-3xl mb-16">Welcome</p>
-      <div className="relative z-20 text-gray-300 font-bold text-6xl">
-        <Typewriter
-          onInit={(typewriter) => {
-            typewriter
-              .typeString("I'm Nima")
-              .pauseFor(1000)
-              .deleteAll()
-              .typeString("I'm React developer")
-              .pauseFor(1000)
-              .deleteAll()
-              .start();
-          }}
-          options={{
-            loop: true,
-          }}
-        />
+    <section className="relative flex min-h-full items-center font-sans bg-hero-pattern-home bg-cover bg-center px-6 pb-12 pt-24 text-slate-100 sm:px-10 lg:px-14 lg:pt-12">
+      <div aria-hidden="true" className="absolute inset-0 bg-slate-950/90" />
+      <div className="relative mx-auto w-full max-w-4xl">
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
+          Frontend developer / Tehran, Iran
+        </p>
+        <h1 className="text-5xl font-semibold sm:text-6xl">Nima Chehreh</h1>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200 sm:text-xl">
+          I build web interfaces with React, Next.js, and TypeScript, with
+          experience in operational dashboards and multilingual applications.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <NavLink
+            to="/portfolio"
+            className={`${buttonClass} border-emerald-300 bg-emerald-300 text-slate-950 hover:bg-emerald-200`}
+          >
+            View case studies
+          </NavLink>
+          <NavLink
+            to="/contact"
+            className={`${buttonClass} border-slate-400 text-slate-100 hover:border-emerald-300 hover:text-emerald-300`}
+          >
+            Contact
+          </NavLink>
+        </div>
       </div>
-      <p className="text-gray-300 z-20 font-bold text-3xl mt-16">
-        based in Tehran, Iran.
-      </p>
-      <NavLink
-        to="/contact" // Replace with your desired route
-        className="border-2 z-20 rounded-3xl border-theme font-semibold text-theme px-5 py-3 transition-all hover:bg-theme hover:text-green-100 mt-16"
-      >
-        Hire Me
-      </NavLink>
-      {createPortal(<AnimateNextPage href={"/about"} />, document.body)}
-    </div>
+    </section>
   );
 }
 
