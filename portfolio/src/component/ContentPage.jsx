@@ -3,7 +3,7 @@ export default function ContentPage({ eyebrow, title, intro, children }) {
   return (
     <section
       aria-labelledby="page-title"
-      className="min-h-full bg-slate-950 px-5 pb-14 pt-24 font-sans text-slate-100 sm:px-8 lg:px-12 lg:pt-12"
+      className="min-h-[calc(100dvh-3.5rem)] bg-slate-950 px-5 pb-14 pt-8 font-sans text-slate-100 sm:px-8 lg:min-h-dvh lg:px-12 lg:pt-12"
     >
       <div className="mx-auto max-w-5xl">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">

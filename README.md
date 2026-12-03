@@ -1,6 +1,6 @@
 # Frontend portfolio
 
-A React and Vite portfolio. The selected-work page describes comparable professional experience through anonymized case studies rather than live client demos.
+A React and Vite portfolio. The portfolio shows personal demos separately from professional work and links only to public product sites for employers.
 
 To review locally:
 
@@ -10,4 +10,4 @@ npm ci
 npm run dev
 ```
 
-Open the home page and choose **View case studies**. The production-style build is available with `npm run build` and `npm run preview`.
+Open the home page and choose **View projects**. The production-style build is available with `npm run build` and `npm run preview`.
