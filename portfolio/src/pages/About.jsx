@@ -23,7 +23,7 @@ export default function About() {
         <article className="rounded-xl border border-slate-700 bg-slate-900 p-6">
           <h2 className="text-2xl font-semibold">Location and languages</h2>
           <ul className="mt-4 space-y-3 leading-7 text-slate-300">
-            <li>I am {profile.age} and based in {profile.location}.</li>
+            <li>Based in {profile.location}.</li>
             <li>{profile.relocation}.</li>
             <li>Persian: native.</li>
             <li>English (self-assessed): B2 speaking and listening, C1 reading and writing.</li>
@@ -33,6 +33,15 @@ export default function About() {
           </Link>
         </article>
       </div>
+      <section
+        aria-labelledby="how-i-work"
+        className="mt-4 rounded-xl border border-slate-700 bg-slate-900 p-6"
+      >
+        <h2 id="how-i-work" className="text-2xl font-semibold">How I work</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-slate-300">
+          I use AI coding assistants to trace data flows in React and Next.js, debug REST API integrations, and draft TypeScript changes. I review diffs, run type checks, and smoke-test affected flows in the browser. My Markdown READMEs cover local setup, API integration, and how to run tests.
+        </p>
+      </section>
     </ContentPage>
   );
 }

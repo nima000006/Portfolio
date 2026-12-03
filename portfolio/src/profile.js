@@ -1,6 +1,5 @@
 export const profile = {
   name: "Nima Chehreh",
-  age: 37,
   role: "Frontend Developer",
   location: "Tehran, Iran",
   relocation: "Open to relocation to Germany",
@@ -18,7 +17,7 @@ export const experience = [
     role: "Frontend Developer",
     bullets: [
       "Build student-service features with React, Next.js, and Ant Design and integrate them with production REST APIs.",
-      "Contributed frontend interfaces for campus operations and multilingual admissions, and built a Persian-language landing page.",
+      "Contributed to campus operations and the multilingual admissions flow, whose mock demo includes the Study Finder and localized application screens. I also built a Persian-language landing page.",
     ],
     mockLinks: [
       ["Admin Panel", "https://adminpanel-mock.vercel.app/"],
@@ -61,7 +60,10 @@ export const personalProjects = [
     name: "AISpace",
     description:
       "A bilingual Next.js workspace for using multiple AI models, organizing prompts, and monitoring usage. Built with AI coding assistance.",
-    demo: "https://aispace-umber.vercel.app/en/dashboard",
+    demo: "https://aispace-umber.vercel.app/en",
+    demoLabel: "Visit public site",
+    contribution:
+      "English and Persian (RTL) interfaces built with Next.js, TypeScript, and next-intl. The dashboard requires sign-in.",
     source: "https://github.com/nima000006/aispace",
   },
   {
@@ -69,23 +71,31 @@ export const personalProjects = [
     description:
       "A self-study app for all four IELTS skills, with exercises and progress tracking.",
     demo: "https://ielts-platform-blush.vercel.app/",
+    source: "https://github.com/nima000006/ielts-platform",
+    contribution:
+      "React and TypeScript practice flows organized by skill, with study content available offline.",
   },
   {
     name: "JSMastery",
     description:
       "An interactive JavaScript course with 10 levels, an in-browser editor, and instant grading.",
     demo: "https://jsmastery-murex.vercel.app/",
+    source: "https://github.com/nima000006/jsmastery",
+    contribution:
+      "A Next.js and TypeScript editor that runs exercises against built-in checks and gives immediate feedback.",
   },
   {
     name: "WorldWise",
     description:
       "A travel journal for recording cities on an interactive Leaflet map using React Context.",
     demo: "https://usage-advance-context-leaflet-six.vercel.app/",
+    source: "https://github.com/nima000006/usage-advance-context-leaflet",
   },
   {
     name: "Fast React Pizza",
     description:
       "A pizza-ordering demo covering menu, cart, and order tracking with React Router and Redux Toolkit.",
     demo: "https://usage-react-router-swart.vercel.app/",
+    source: "https://github.com/nima000006/usage-react-router",
   },
 ];
