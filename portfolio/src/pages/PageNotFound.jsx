@@ -1,5 +1,10 @@
-function PageNotFound() {
-  return <>PageNotFound</>;
-}
+import { Link } from "react-router";
+import ContentPage from "../component/ContentPage";
 
-export default PageNotFound;
+export default function PageNotFound() {
+  return (
+    <ContentPage eyebrow="404" title="Page not found">
+      <Link to="/" className="mt-6 inline-block text-emerald-300 underline underline-offset-4">Back to home</Link>
+    </ContentPage>
+  );
+}

@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { profile } from "../profile";
 
 function Home() {
   const buttonClass =
@@ -9,13 +10,13 @@ function Home() {
       <div aria-hidden="true" className="absolute inset-0 bg-slate-950/90" />
       <div className="relative mx-auto w-full max-w-4xl">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
-          Frontend developer / Tehran, Iran
+          {profile.role} / {profile.location}
         </p>
-        <h1 className="text-5xl font-semibold sm:text-6xl">Nima Chehreh</h1>
+        <h1 className="text-5xl font-semibold sm:text-6xl">{profile.name}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200 sm:text-xl">
-          I build web interfaces with React, Next.js, and TypeScript, with
-          experience in operational dashboards and multilingual applications.
+          {profile.summary}
         </p>
+        <p className="mt-3 text-sm text-emerald-300">{profile.relocation}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <NavLink
             to="/portfolio"
