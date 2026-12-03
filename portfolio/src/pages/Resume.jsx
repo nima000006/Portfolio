@@ -1,46 +1,46 @@
 import { Link } from "react-router";
-import BoxResume from "../component/BoxResume";
-import ChildBoxResume from "../component/ChildBoxResume";
-import DynamicTitle from "../component/DynamicTitle";
-import SkillsProgressBar from "../component/SkillsProgressBar";
-import AnimateNextPage from "../component/AnimateNextPage";
+import ContentPage from "../component/ContentPage";
+import { experience, profile } from "../profile";
 
-function Resume() {
+export default function Resume() {
   return (
-    <div className="relative bg-slate-900 w-full px-3 lg:px-10 pb-10">
-      <DynamicTitle title={"Resume"} backText={"SUMMARY"} />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 p-6 mt-12 z-20 relative">
-        <BoxResume title="My Experience">
-          <ChildBoxResume
-            date={"2020 - 2024"}
-            title={"Yecomsoft"}
-            subTitle={"Front end developer"}
-            description={
-              "With over 3 years of experience as a Front-End Developer at  Yecomsoft  Office, I specialized in creating responsive websites based on Figma designs. Utilizing tools like Bootstrap, jQuery, and JavaScript, I developed dynamic user interfaces, while collaborating with designers and backend developers using ASP.NET MVC and Razor Pages for robust application integration. My workflow involved translating Figma designs into functional websites, ensuring responsiveness, and maintaining efficiency through Git for version control."
-            }
-          />
-        </BoxResume>
-        <BoxResume title="My Education">
-          <ChildBoxResume
-            date={"2008 - 2014"}
-            title={"IAU"}
-            subTitle={"Civil engineering bachelor degree"}
-            description={
-              "I am not passionate about civil engineering, so I decided to change my field to programming through self-study. However, I completed and earned my degree in civil engineering."
-            }
-          />
-        </BoxResume>
+    <ContentPage eyebrow="Résumé" title="Experience and education" intro={profile.summary}>
+      <div className="mt-8 space-y-4">
+        {experience.map(({ company, dates, role, bullets, publicLinks }) => (
+          <article key={company} className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-2xl font-semibold">{company}</h2>
+              <p className="text-sm font-semibold text-emerald-300">{dates}</p>
+            </div>
+            <p className="mt-2 text-sm text-slate-200">{role}</p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-300">
+              {bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+            </ul>
+            {publicLinks && (
+              <div className="mt-4 border-t border-slate-700 pt-4">
+                <p className="text-sm font-medium text-slate-300">Public product pages</p>
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                  {publicLinks.map(([label, url]) => (
+                    <li key={url}>
+                      <a target="_blank" rel="noopener noreferrer" href={url} className="text-sm text-emerald-300 underline underline-offset-4">
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </article>
+        ))}
+        <article className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+          <h2 className="text-2xl font-semibold">Education</h2>
+          <p className="mt-3 text-slate-300">BSc in Civil Engineering</p>
+          <p className="mt-1 text-slate-300">Islamic Azad University, Qazvin · 2014</p>
+        </article>
       </div>
-      <SkillsProgressBar />
-      <Link
-        to="/portfolio"
-        className="relative z-20 flex w-fit rounded border border-slate-300 p-3 font-medium text-slate-300 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-      >
+      <Link to="/portfolio" className="mt-6 inline-block text-emerald-300 underline underline-offset-4">
         View selected case studies
       </Link>
-      <AnimateNextPage href={"/portfolio"} />
-    </div>
+    </ContentPage>
   );
 }
-
-export default Resume;

@@ -1,10 +1,14 @@
 {
   "git": {
     "deploymentEnabled": {
-      "review/frontend-case-studies": false
+      "review/frontend-case-studies": false,
+      "review/portfolio-cv-sync": false
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

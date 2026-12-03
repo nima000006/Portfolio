@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { personalProjects } from "../profile";
 
 const caseStudies = [
   {
@@ -89,6 +90,43 @@ function Portfolio() {
             </article>
           ))}
         </div>
+
+        <section aria-labelledby="personal-projects-title" className="mt-14 border-t border-slate-700 pt-8">
+          <h2 id="personal-projects-title" className="text-3xl font-semibold">Personal projects</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-slate-300">
+            Independent projects, separate from the professional case studies above.
+          </p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {personalProjects.map(({ name, description, demo, source }) => (
+              <article key={name} className="min-w-0 rounded-xl border border-slate-700 bg-slate-900 p-6">
+                <h3 className="text-xl font-semibold">{name}</h3>
+                <p className="mt-3 text-sm leading-6 text-slate-300">{description}</p>
+                <div className="mt-4 flex flex-wrap gap-4">
+                  <a
+                    className="text-sm font-semibold text-emerald-300 underline underline-offset-4"
+                    href={demo}
+                    aria-label={`External demo: ${name}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    External demo
+                  </a>
+                  {source && (
+                    <a
+                      className="text-sm font-semibold text-emerald-300 underline underline-offset-4"
+                      href={source}
+                      aria-label={`Source code: ${name}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Source code
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <Link
           to="/contact"
