@@ -20,6 +20,11 @@ export const experience = [
       "Build student-service features with React, Next.js, and Ant Design and integrate them with production REST APIs.",
       "Contributed frontend interfaces for campus operations and multilingual admissions, and built a Persian-language landing page.",
     ],
+    mockLinks: [
+      ["Admin Panel", "https://adminpanel-mock.vercel.app/"],
+      ["F-Student", "https://fstudent-mock.vercel.app/en"],
+      ["Landing Page", "https://landing-nextjs-mock.vercel.app/fa"],
+    ],
   },
   {
     company: "Lubkim AI (Raymon)",
