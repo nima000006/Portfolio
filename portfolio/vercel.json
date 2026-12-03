@@ -1,0 +1,10 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "review/frontend-case-studies": false
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

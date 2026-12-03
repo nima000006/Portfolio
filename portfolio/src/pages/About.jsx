@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import Analytics from "../component/Analytics";
 import AnimateNextPage from "../component/AnimateNextPage";
 import DynamicTitle from "../component/DynamicTitle";
@@ -60,13 +61,12 @@ function About() {
               From: Tehran, Iran
             </li>
           </ul>
-          <a
-            target="_blank"
-            href="https://dsaenmqzgnuhscrxqsoh.supabase.co/storage/v1/object/public/CV/nima-chehreh-latest-CV.pdf?t=2025-01-13T20%3A44%3A05.821Z"
-            className="bg-theme text-green-100 w-fit p-3 rounded-3xl flex justify-center items-center"
+          <Link
+            to="/portfolio"
+            className="bg-theme text-green-100 w-fit p-3 rounded-3xl flex justify-center items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
           >
-            Download CV
-          </a>
+            View selected case studies
+          </Link>
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-6 ">
