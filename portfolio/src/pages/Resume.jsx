@@ -39,7 +39,7 @@ export default function Resume() {
         </article>
       </div>
       <Link to="/portfolio" className="mt-6 inline-block text-emerald-300 underline underline-offset-4">
-        View selected case studies
+        View projects and public work
       </Link>
     </ContentPage>
   );

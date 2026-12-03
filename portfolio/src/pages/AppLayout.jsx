@@ -1,19 +1,35 @@
 import { useLayoutEffect, useRef } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Outlet, useLocation, useNavigationType } from "react-router";
 import SlideBar from "../component/SlideBar";
 
 export default function AppLayout() {
-  const mainRef = useRef(null);
-  const { pathname } = useLocation();
+  const { key } = useLocation();
+  const navigationType = useNavigationType();
+  const positions = useRef(new Map());
 
   useLayoutEffect(() => {
-    if (mainRef.current) mainRef.current.scrollTop = 0;
-  }, [pathname]);
+    const originalRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => { window.history.scrollRestoration = originalRestoration; };
+  }, []);
+
+  useLayoutEffect(() => {
+    const restoreTo = navigationType === "POP" ? (positions.current.get(key) ?? 0) : 0;
+    window.scrollTo(0, restoreTo);
+    positions.current.set(key, restoreTo);
+
+    function recordScroll() {
+      positions.current.set(key, window.scrollY);
+    }
+
+    window.addEventListener("scroll", recordScroll, { passive: true });
+    return () => window.removeEventListener("scroll", recordScroll);
+  }, [key, navigationType]);
 
   return (
-    <div className="grid h-dvh grid-cols-1 grid-rows-[0_minmax(0,1fr)] overflow-hidden bg-slate-950 lg:grid-cols-[250px_minmax(0,1fr)] lg:grid-rows-1">
+    <div className="min-h-dvh bg-slate-950 lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
       <SlideBar />
-      <main ref={mainRef} className="min-w-0 overflow-y-auto">
+      <main className="min-h-[calc(100dvh-3.5rem)] min-w-0 lg:min-h-dvh">
         <Outlet />
       </main>
     </div>
