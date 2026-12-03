@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import ContentPage from "../component/ContentPage";
+import MockDemoLinks from "../component/MockDemoLinks";
 import { experience, personalProjects } from "../profile";
 
 const linkStyle = "inline-flex rounded-sm text-sm font-semibold text-emerald-300 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300";
@@ -9,7 +10,7 @@ export default function Portfolio() {
     <ContentPage
       eyebrow="Portfolio"
       title="Projects and professional work"
-      intro="Explore my personal projects through their live demos and browse public product sites for selected professional work."
+      intro="Explore my personal projects through their live demos and find public product sites and mock demos for selected professional work."
     >
       <section aria-labelledby="personal-projects-title" className="mt-8">
         <h2 id="personal-projects-title" className="text-3xl font-semibold">Personal projects</h2>
@@ -36,10 +37,10 @@ export default function Portfolio() {
       <section aria-labelledby="professional-work-title" className="mt-12 border-t border-slate-700 pt-8">
         <h2 id="professional-work-title" className="text-3xl font-semibold">Professional work</h2>
         <p className="mt-3 max-w-3xl leading-7 text-slate-300">
-          These are products I contributed to through my employers. The links go to public product pages, not to project source code or internal systems.
+          These are products I contributed to through my employers. Public product pages and mock demos are identified separately. None of these links lead to project source code or internal systems.
         </p>
         <div className="mt-5 space-y-4">
-          {experience.map(({ company, dates, bullets, publicLinks }) => (
+          {experience.map(({ company, dates, bullets, publicLinks, mockLinks }) => (
             <article key={company} className="rounded-xl border border-slate-700 bg-slate-900 p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-xl font-semibold">{company}</h3>
@@ -48,6 +49,7 @@ export default function Portfolio() {
               <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-300">
                 {bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
               </ul>
+              <MockDemoLinks links={mockLinks} />
               {publicLinks && (
                 <ul aria-label={`${company} public product sites`} className="mt-4 flex flex-wrap gap-x-4 gap-y-3 border-t border-slate-700 pt-4">
                   {publicLinks.map(([label, url]) => (

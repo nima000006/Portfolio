@@ -1,12 +1,13 @@
 import { Link } from "react-router";
 import ContentPage from "../component/ContentPage";
+import MockDemoLinks from "../component/MockDemoLinks";
 import { experience, profile } from "../profile";
 
 export default function Resume() {
   return (
     <ContentPage eyebrow="Résumé" title="Experience and education" intro={profile.summary}>
       <div className="mt-8 space-y-4">
-        {experience.map(({ company, dates, role, bullets, publicLinks }) => (
+        {experience.map(({ company, dates, role, bullets, publicLinks, mockLinks }) => (
           <article key={company} className="rounded-xl border border-slate-700 bg-slate-900 p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-2xl font-semibold">{company}</h2>
@@ -16,6 +17,7 @@ export default function Resume() {
             <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-300">
               {bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
             </ul>
+            <MockDemoLinks links={mockLinks} />
             {publicLinks && (
               <div className="mt-4 border-t border-slate-700 pt-4">
                 <p className="text-sm font-medium text-slate-300">Public product pages</p>
