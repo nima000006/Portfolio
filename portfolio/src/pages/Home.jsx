@@ -12,7 +12,12 @@ function Home() {
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
           {profile.role} / {profile.location}
         </p>
-        <h1 className="text-5xl font-semibold sm:text-6xl">{profile.name}</h1>
+        <h1 className="text-5xl font-semibold sm:text-6xl">
+          {profile.name}
+          <bdi lang="fa" dir="rtl" className="mt-4 block text-left text-2xl font-medium text-slate-300 sm:text-3xl">
+            {profile.nameFa}
+          </bdi>
+        </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200 sm:text-xl">
           {profile.summary}
         </p>
@@ -30,6 +35,12 @@ function Home() {
           >
             Contact
           </NavLink>
+          <a
+            href={profile.github}
+            className={`${buttonClass} basis-full border-transparent px-0 text-emerald-300 underline decoration-emerald-300/60 underline-offset-4 hover:text-emerald-200 sm:basis-auto sm:px-5`}
+          >
+            {profile.name} on GitHub
+          </a>
         </div>
       </div>
     </section>
