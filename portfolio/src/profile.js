@@ -1,5 +1,6 @@
 export const profile = {
   name: "Nima Chehreh",
+  nameFa: "نیما چهره",
   role: "Frontend Developer",
   location: "Tehran, Iran",
   relocation: "Open to relocation to Germany",

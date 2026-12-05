@@ -5,7 +5,8 @@
       "review/portfolio-cv-sync": false,
       "review/portfolio-real-work": false,
       "review/samim-demo-links": false,
-      "review/portfolio-ai-documentation": false
+      "review/portfolio-ai-documentation": false,
+      "review/name-discovery": false
     }
   },
   "rewrites": [

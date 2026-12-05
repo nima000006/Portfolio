@@ -5,6 +5,13 @@ import { experience, profile } from "../profile";
 export default function About() {
   return (
     <ContentPage eyebrow="About" title="About Nima Chehreh" intro={profile.summary}>
+      <p className="mt-4 text-slate-300">
+        <bdi lang="fa" dir="rtl">{profile.nameFa}</bdi>
+        {" · "}
+        <a className="text-emerald-300 underline underline-offset-4" href={profile.github}>
+          {profile.name} on GitHub
+        </a>
+      </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         <article className="rounded-xl border border-slate-700 bg-slate-900 p-6">
           <h2 className="text-2xl font-semibold">Current and previous work</h2>
