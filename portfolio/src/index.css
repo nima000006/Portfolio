@@ -63,3 +63,29 @@ body{
   color: white;
   background: var(--theme-color);
 }
+/* Document navigations opt in separately from React Router's in-app links. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  @supports (view-transition-name: portfolio-page) {
+    :root {
+      view-transition-name: none;
+    }
+
+    .portfolio-page {
+      view-transition-name: portfolio-page;
+    }
+
+    ::view-transition-group(portfolio-page) {
+      animation-duration: 140ms;
+    }
+
+    ::view-transition-old(portfolio-page),
+    ::view-transition-new(portfolio-page) {
+      animation-duration: 140ms;
+      animation-timing-function: ease-out;
+    }
+  }
+}

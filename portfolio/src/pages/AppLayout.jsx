@@ -29,7 +29,7 @@ export default function AppLayout() {
   return (
     <div className="min-h-dvh bg-slate-950 lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
       <SlideBar />
-      <main className="min-h-[calc(100dvh-3.5rem)] min-w-0 lg:min-h-dvh">
+      <main className="portfolio-page min-h-[calc(100dvh-3.5rem)] min-w-0 lg:min-h-dvh">
         <Outlet />
       </main>
     </div>

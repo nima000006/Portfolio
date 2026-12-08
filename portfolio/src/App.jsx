@@ -1,36 +1,27 @@
-import { Navigate, Route, Routes } from "react-router";
-import { Suspense, lazy } from "react";
+import { createBrowserRouter, Navigate } from "react-router";
+import { RouterProvider } from "react-router/dom";
 import SpinnerFullPage from "./component/SpinnerFullPage";
 
-const Home = lazy(() => import("./pages/Home"));
-const About = lazy(() => import("./pages/About"));
-const WhatIdo = lazy(() => import("./pages/WhatIdo"));
-const Portfolio = lazy(() => import("./pages/Portfolio"));
-const Contact = lazy(() => import("./pages/Contact"));
-const AppLayout = lazy(() => import("./pages/AppLayout"));
-const Resume = lazy(() => import("./pages/Resume"));
-const PageNotFound = lazy(() => import("./pages/PageNotFound"));
+const page = (load) => async () => ({ Component: (await load()).default });
 
-function App() {
-  return (
-    <>
+const router = createBrowserRouter([
+  {
+    path: "/",
+    lazy: page(() => import("./pages/AppLayout")),
+    HydrateFallback: SpinnerFullPage,
+    children: [
+      { index: true, lazy: page(() => import("./pages/Home")) },
+      { path: "about", lazy: page(() => import("./pages/About")) },
+      { path: "lists-skills", lazy: page(() => import("./pages/WhatIdo")) },
+      { path: "resume", lazy: page(() => import("./pages/Resume")) },
+      { path: "portfolio", lazy: page(() => import("./pages/Portfolio")) },
+      { path: "testimonial", element: <Navigate to="/portfolio" replace /> },
+      { path: "contact", lazy: page(() => import("./pages/Contact")) },
+      { path: "*", lazy: page(() => import("./pages/PageNotFound")) },
+    ],
+  },
+]);
 
-      <Suspense fallback={<SpinnerFullPage />}>
-        <Routes>
-          <Route path="/" element={<AppLayout />}>
-            <Route index element={<Home />} />
-            <Route path="about" element={<About />} />
-            <Route path="lists-skills" element={<WhatIdo />} />
-            <Route path="resume" element={<Resume />} />
-            <Route path="portfolio" element={<Portfolio />} />
-            <Route path="testimonial" element={<Navigate to="/portfolio" replace />} />
-            <Route path="contact" element={<Contact />} />
-            <Route path="*" element={<PageNotFound />} />
-          </Route>
-        </Routes>
-      </Suspense>
-    </>
-  );
+export default function App() {
+  return <RouterProvider router={router} />;
 }
-
-export default App;

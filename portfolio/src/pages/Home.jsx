@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { TransitionNavLink as NavLink } from "../component/TransitionLinks";
 import { profile } from "../profile";
 
 function Home() {

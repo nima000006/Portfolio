@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router";
+import { TransitionNavLink as NavLink } from "./TransitionLinks";
 import CustomerPicture from "./CustomerPicture";
 import FooterSideBar from "./FooterSideBar";
 import { profile } from "../profile";

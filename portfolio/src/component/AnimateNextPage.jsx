@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { FaChevronDown } from "react-icons/fa";
-import { NavLink } from "react-router";
+import { TransitionNavLink as NavLink } from "./TransitionLinks";
 
 function AnimateNextPage({ href }) {
   return (
