@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { TransitionLink as Link } from "../component/TransitionLinks";
 import ContentPage from "../component/ContentPage";
 import { experience, profile } from "../profile";
 
