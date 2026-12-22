@@ -1,12 +1,14 @@
 import { TransitionLink as Link } from "../component/TransitionLinks";
 import ContentPage from "../component/ContentPage";
 import MockDemoLinks from "../component/MockDemoLinks";
+import OpenSourceContributions from "../component/OpenSourceContributions";
 import { experience, profile } from "../profile";
 
 export default function Resume() {
   return (
     <ContentPage eyebrow="Résumé" title="Experience and education" intro={profile.summary}>
       <div className="mt-8 space-y-4">
+        <OpenSourceContributions />
         {experience.map(({ company, dates, role, bullets, publicLinks, mockLinks }) => (
           <article key={company} className="rounded-xl border border-slate-700 bg-slate-900 p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
