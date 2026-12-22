@@ -1,5 +1,6 @@
 import { TransitionNavLink as NavLink } from "../component/TransitionLinks";
 import { profile } from "../profile";
+import OpenSourceContributions from "../component/OpenSourceContributions";
 
 function Home() {
   const buttonClass =
@@ -22,6 +23,9 @@ function Home() {
           {profile.summary}
         </p>
         <p className="mt-3 text-sm text-emerald-300">{profile.relocation}</p>
+        <div className="mt-6 max-w-2xl">
+          <OpenSourceContributions />
+        </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <NavLink
             to="/portfolio"
