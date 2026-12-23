@@ -1,3 +1,4 @@
+import Tour from "../component/Tour";
 import { useState } from "react";
 import { useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router";
@@ -31,6 +32,7 @@ export default function AppLayout() {
   return (
     <div className={still ? "studio still" : "studio"}>
       <SlideBar />
+      <Tour still={still}/>
       <button className="freeze" aria-pressed={still} onClick={()=>setStill(!still)}>{still ? "Enable motion" : "Pause motion"}</button>
       <main className="portfolio-page min-h-[calc(100dvh-3.5rem)] min-w-0 lg:min-h-dvh">
         <Outlet />
