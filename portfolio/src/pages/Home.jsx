@@ -39,7 +39,7 @@ function Home() {
           </a>
         </div>
 
-        <a className="explore" href="#upstream">↓　Scroll to explore</a>
+        <a className="explore" href="#upstream">↓　Open source · Storybook PR #38327</a>
         <div id="upstream"><OpenSourceContributions /></div>
       </ContentPage>
       <About/>

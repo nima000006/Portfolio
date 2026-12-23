@@ -1,0 +1,45 @@
+.script .contribution.rounded-xl {
+  border-color:#9978e5;
+  background:linear-gradient(145deg,#322950,#181c30 75%);
+  box-shadow:0 12px 40px #110c2570,inset 0 1px #ffffff25;
+}
+.contribution .merge-path {
+  margin:20px auto;
+  max-width:440px;
+  background:radial-gradient(#bbc4ee20 1px,transparent 1px) 0 0/14px 14px,#101327;
+  border:1px solid #c7b2ff40;
+  border-radius:14px;
+  box-shadow:0 5px #090b19;
+}
+.merge-path svg {display:block;width:100%}
+.merge-path .signal {opacity:0}
+.merge-path .merged {transform-origin:268px 48px}
+@media (prefers-reduced-motion:no-preference) {
+  .studio:not(.still) .merge-path.playing {
+    animation:pr-rise .55s ease-out;
+  }
+  .studio:not(.still) .playing .branch {
+    stroke-dasharray:1;
+    animation:pr-branch 1.65s .2s linear backwards;
+  }
+  .studio:not(.still) .playing .signal {
+    offset-path:path("M36 48C72 48 64 86 104 86H196C236 86 228 48 268 48");
+    animation:pr-travel 1.65s .2s linear;
+  }
+  .studio:not(.still) .playing .merged {
+    animation:pr-check .48s 1.85s ease-out backwards;
+  }
+}
+@keyframes pr-rise {
+  from {transform:perspective(600px) rotateX(23deg) translateZ(-40px)}
+}
+@keyframes pr-branch {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes pr-travel {
+  from {offset-distance:0%;opacity:1}
+  to {offset-distance:100%;opacity:1}
+}
+@keyframes pr-check {
+  from {transform:scale(.3);opacity:.2}
+  65% {transform:scale(1.3)}
+  to {transform:scale(1);opacity:1}
+}
