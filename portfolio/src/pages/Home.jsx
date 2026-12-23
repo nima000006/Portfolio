@@ -1,3 +1,8 @@
+import About from "./About";
+import WhatIdo from "./WhatIdo";
+import Resume from "./Resume";
+import Portfolio from "./Portfolio";
+import Contact from "./Contact";
 import { TransitionNavLink as NavLink } from "../component/TransitionLinks";
 import { profile } from "../profile";
 import OpenSourceContributions from "../component/OpenSourceContributions";
@@ -7,8 +12,8 @@ function Home() {
     "rounded-md border px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300";
 
   return (
-    <section className="relative flex min-h-[calc(100dvh-3.5rem)] items-center font-sans bg-hero-pattern-home bg-cover bg-center px-6 pb-12 pt-12 text-slate-100 sm:px-10 lg:min-h-dvh lg:px-14 lg:pt-12">
-      <div aria-hidden="true" className="absolute inset-0 bg-slate-950/90" />
+    <div className="journey">
+      <section className="intro">
       <div className="relative mx-auto w-full max-w-4xl">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
           {profile.role} / {profile.location}
@@ -23,9 +28,6 @@ function Home() {
           {profile.summary}
         </p>
         <p className="mt-3 text-sm text-emerald-300">{profile.relocation}</p>
-        <div className="mt-6 max-w-2xl">
-          <OpenSourceContributions />
-        </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <NavLink
             to="/portfolio"
@@ -47,7 +49,19 @@ function Home() {
           </a>
         </div>
       </div>
-    </section>
+      <a className="explore" href="#upstream">↓ &nbsp; Scroll to explore</a>
+      </section>
+      <div id="upstream">
+        <div className="mt-6 max-w-2xl">
+          <OpenSourceContributions />
+        </div>
+      </div>
+      <About />
+      <WhatIdo />
+      <Resume />
+      <Portfolio />
+      <Contact />
+    </div>
   );
 }
 

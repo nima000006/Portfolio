@@ -1,11 +1,13 @@
+import { useId } from "react";
 export default function OpenSourceContributions() {
+  const heading = useId();
   return (
     <section
-      aria-labelledby="open-source-contributions"
+      aria-labelledby={heading}
       className="rounded-xl border border-emerald-300/40 bg-slate-900 p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="open-source-contributions" className="text-xl font-semibold text-slate-100 sm:text-2xl">
+        <h2 id={heading} className="text-xl font-semibold text-slate-100 sm:text-2xl">
           Open Source Contributions
         </h2>
         <span className="rounded-full border border-emerald-300/40 bg-emerald-300/10 px-3 py-1 text-xs font-semibold text-emerald-300">

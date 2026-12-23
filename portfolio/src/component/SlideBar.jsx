@@ -32,7 +32,7 @@ export default function SlideBar() {
   }, [isOpen]);
 
   return (
-    <aside className="sticky top-0 z-30 h-14 border-b border-slate-800 bg-slate-900 font-sans text-slate-100 lg:h-dvh lg:self-start lg:border-b-0">
+    <aside className="mast sticky top-0 z-30 font-sans text-slate-100">
       <div className="flex h-14 items-center justify-between gap-2 px-4 lg:hidden">
         <span className="truncate text-sm font-semibold">{profile.name}</span>
         <button
@@ -76,6 +76,7 @@ export default function SlideBar() {
                   if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                     if (event.currentTarget.getAttribute("aria-current") === "page") {
                       event.preventDefault();
+                      window.scrollTo(0, 0);
                       if (isOpen) menuButton.current?.focus({ preventScroll: true });
                     }
                     setIsOpen(false);

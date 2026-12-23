@@ -89,3 +89,144 @@ body{
     }
   }
 }
+
+/* Spatial portfolio */
+.exhibit {
+  --ice:#83ffe1;
+  background: #070911;
+  color:#f6f7ff;
+  font-family: Inter, "Segoe UI", sans-serif;
+  isolation:isolate;
+  overflow-wrap:anywhere;
+}
+.stage {
+  position:fixed; inset:0; z-index:-1;
+  background:radial-gradient(ellipse at 82% 50%, #18245b80, transparent 53%),
+    radial-gradient(ellipse at 0% 90%, #14223b70, transparent 46%),#070911;
+  pointer-events:none;
+}
+.stage::before {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(#bbcaff32 .8px,transparent 1px) center / 25px 25px;
+  mask-image:linear-gradient(90deg, transparent 20%,black);
+}
+.orbit {
+  position:absolute; width:min(48vw,79dvh); aspect-ratio:1;
+  left:76%; top:52%; transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,#5355fa3d,transparent);
+}
+.orbit::before,.orbit::after {
+  content:""; position:absolute; inset:3%; border:1px solid #accbff30;
+  border-radius:50%;
+}
+.orbit::after { inset:0; border:1px dashed #a3bfff40; }
+.orbit canvas,.orbit svg { position:absolute; inset:0; width:100%; height:100% }
+.ready .orbit svg,.stage:not(.ready) .motion {display:none}
+.motion,.explore,.exhibit .uppercase {
+  font:600 11px/1.6 "Roboto Mono",monospace;
+  text-transform:uppercase; letter-spacing:.14em; color:var(--ice);
+}
+.motion {
+  pointer-events:auto; position:absolute; bottom:2%; left:76%;
+  transform:translateX(-50%); padding:12px; color:#cad4ec;
+}
+.motion:hover,.explore:hover {color:white}
+.read {
+  position:absolute; bottom:0; width:100%; height:3px; background:var(--ice);
+  transform:scaleX(var(--read,0)); transform-origin:left;
+}
+.mast {background:#080b14ed; border-bottom:1px solid #b5cfff24; backdrop-filter:blur(20px)}
+@media(min-width:1024px){
+  .mast nav {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 4vw; height:76px; background:transparent; border:0;
+  }
+  .mast nav>div {display:grid; grid-template-columns:auto auto; margin:0; column-gap:12px}
+  .mast nav>div>div {grid-row:span 2; width:44px; height:44px; background:var(--ice)}
+  .mast img {width:40px;height:40px}
+  .mast nav p {margin:0;text-align:left;font-size:15px;line-height:1.4}
+  .mast nav p+p {font-size:12px}
+  .mast ul {display:flex;margin:0}
+  .mast li:nth-child(n) {margin:0}
+  .mast a {border-radius:24px}
+  .mast a[aria-current] {background:#84ffe111;color:var(--ice)}
+}
+.exhibit main {width:54%; padding:0 2vw 0 5vw}
+.exhibit main section[aria-labelledby]:not(.rounded-xl),.intro {
+  background:transparent; padding:clamp(50px,8vh,110px) 0;
+  font-family:inherit; min-height:calc(100svh - 76px);
+}
+.exhibit main section[aria-labelledby].mt-8 {min-height:auto; padding:20px 0}
+.intro {display:flex;flex-direction:column;justify-content:center;position:relative}
+.exhibit h1 {
+  font-size:clamp(44px,5.1vw,104px); line-height:1.02; letter-spacing:-.055em;
+  text-wrap:balance;
+}
+.intro h1 {
+  font-size:clamp(76px,8.6vw,180px); line-height:.92;
+  background:linear-gradient(120deg,#fff 25%,#cbd6ff 67%,#9c94fa);
+  background-clip:text; color:transparent;
+}
+.intro bdi {letter-spacing:normal;color:#acb9d1;font:500 24px/1.5 Tahoma,sans-serif}
+.intro p.text-lg {font-size:clamp(16px,1.3vw,22px);line-height:1.65;color:#c5cde3}
+.intro .flex a {border-radius:32px}
+.intro .flex a:first-child {background:var(--ice);border-color:transparent;color:#05121a}
+.intro .flex a:first-child:hover {background:white}
+.explore {margin-top:42px;width:fit-content}
+#upstream {scroll-margin-top:110px}
+.journey>section+section,.journey>#upstream+section {border-top:1px solid #bacaff30}
+.exhibit main .grid {grid-template-columns:minmax(0,1fr)}
+.exhibit main :is(article,.rounded-xl) {
+  background:linear-gradient(125deg,#1b2236ed,#0d1120f5);
+  border:1px solid #a8c7ff30; border-radius:22px;
+  box-shadow:inset 0 1px #ffffff10,0 20px 44px -24px #000b;
+}
+.exhibit main section.rounded-xl {border-color:#83ffe15c}
+.exhibit h2,.exhibit h3 {letter-spacing:-.025em;text-wrap:balance}
+.exhibit main a.text-emerald-300 {color:var(--ice)}
+.exhibit main a:hover {text-decoration-thickness:2px}
+.exhibit :focus-visible {outline:2px solid var(--ice);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .exhibit article {transition:transform .35s,border-color .35s}
+  .exhibit article:hover {transform:perspective(900px) rotateY(3deg) translateY(-4px);border-color:#83ffe18c}
+}
+@media(max-width:1023px){
+  .mast {height:56px;backdrop-filter:none}
+  .exhibit main {width:100%;padding:0 6vw}
+  .orbit {position:relative;left:50%;top:0;width:min(78vw,41svh);transform:translateX(-50%)}
+  .stage {position:sticky;top:56px;z-index:0;height:0; background:none}
+  .stage::before {height:45svh}
+  .stage .motion {left:auto;right:1vw;top:0;bottom:auto;transform:none;font-size:9px;background:#070911cc;border-radius:20px}
+  .stage .read {position:fixed}
+  .exhibit main {position:relative; margin-top:min(78vw,41svh); background:#070911f7; border-top:1px solid #bacaff27}
+  .exhibit main section[aria-labelledby]:not(.rounded-xl),.intro {min-height:auto;padding:40px 0}
+  .intro h1 {font-size:clamp(48px,12vw,92px)}
+  .intro bdi {font-size:20px}
+  .intro .flex a {padding:12px 16px}
+  .intro .flex a:last-child {padding-left:0}
+}
+@media(forced-colors:active){.intro h1 {color:CanvasText}}
+
+@media(max-width:1023px){
+  .exhibit main {background:none;padding:0}
+  .exhibit main>section,.journey>section,#upstream {
+    padding-inline:6vw !important;
+    background:#070911fa !important;
+  }
+  #upstream {padding-block:1px 42px}
+  .journey>section:not(.intro) {margin-top:min(78vw,41svh)}
+  .stage .motion {top:8px}
+}
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .exhibit:has(.stage[data-paused="false"]) main article {
+      animation:arrive linear backwards;
+      animation-timeline:view();
+      animation-range:entry 0% entry 75%;
+    }
+    @keyframes arrive {
+      from {transform:perspective(900px) translateZ(-95px) rotateX(10deg); opacity:.5}
+      to {transform:none;opacity:1}
+    }
+  }
+}

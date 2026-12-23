@@ -1,3 +1,4 @@
+import Stage from "../component/Stage";
 import { useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router";
 import SlideBar from "../component/SlideBar";
@@ -27,8 +28,9 @@ export default function AppLayout() {
   }, [key, navigationType]);
 
   return (
-    <div className="min-h-dvh bg-slate-950 lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
+    <div className="exhibit">
       <SlideBar />
+      <Stage />
       <main className="portfolio-page min-h-[calc(100dvh-3.5rem)] min-w-0 lg:min-h-dvh">
         <Outlet />
       </main>
