@@ -24,8 +24,8 @@ export function camera(stops,y,quiet){
       if(slot>=0){
         focus=(slot%4-1.5)*2.12;
         height=slot<4?3.13:1.55;
-        zoom=4.15;
-      }else zoom=8;
+        zoom=2.45;
+      }else {zoom=8;height=2.34;}
     }
     if(stop.id===5){focus=mix(-1.35,1.15,u);zoom=6.9;}
     if(stop.id===0){height=1.84;zoom=5.96;}
@@ -104,7 +104,7 @@ export default function Tour({still}){
       e.preventDefault();scene=null;canvas.classList.remove("loaded");
     }
     function setup(){
-      scene=createScene(canvas,small.matches);
+      scene=createScene(canvas,small.matches,schedule);
       canvas.classList.toggle("failed",!scene);
       measure();
     }

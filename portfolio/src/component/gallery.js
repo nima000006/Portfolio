@@ -10,14 +10,22 @@ const cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u];
 const unit=a=>a.map(v=>v/Math.hypot(...a));
 
 // Bake static surfaces into a single interleaved buffer, grouped by room.
+// The first four rows hold 480 × 306 site captures. Reserve two columns
+// below them for the room signs and keep UVs half a pixel inside each tile.
+function tile(label){
+  const site=label>=3 && label<=10;
+  const i=site?label-3:label>10?label-8:label;
+  return [i%2*480,site?Math.floor(i/2)*306:1224+Math.floor(i/2)*128,480,site?306:128];
+}
 export function build(compact) {
   const data=[], ranges=[];
   let origin=0;
   function face(a,b,c,d,color,light=0,label=-1) {
     const n=unit(cross(sub(b,a),sub(c,a)));
     const rgb=[color>>16,(color>>8)&255,color&255].map(v=>v/255);
+    const [tx,ty,tw,th]=tile(label);
     const vertex=(p,u,v)=>data.push(origin+p[0],p[1],p[2],...n,...rgb,light,
-      label<0?-1:u,(label+v)/16);
+      label<0?-1:(tx+.5+u*(tw-1))/960,(ty+.5+v*(th-1))/1736);
     vertex(a,0,1); vertex(b,1,1); vertex(c,1,0);
     if(d){ vertex(c,1,0); vertex(d,0,0); vertex(a,0,1); }
   }
@@ -112,8 +120,8 @@ export function build(compact) {
       box(0,.004,k,11,.008,.012,ink);
     }
     for(const s of [-1,1]){
-      box(s*3.48,2.62,-2.34,.1,5.24,.1,ivory,1);
-      box(s*4.05,2.62,-1.98,.65,5.24,.95,wall);
+      box(s*(i===3?4.32:3.48),2.62,-2.34,.1,5.24,.1,ivory,1);
+      box(s*(i===3?4.56:4.05),2.62,-1.98,.65,5.24,.95,wall);
       box(0,5.43,s*1.6,6,.06,.19,ivory,1);
     }
     // Portal ribs between adjacent galleries.
@@ -192,10 +200,11 @@ export function build(compact) {
 
 function atlas(){
   const canvas=document.createElement("canvas");
-  canvas.width=384;canvas.height=2048;
+  canvas.width=960;canvas.height=1736;
   const ctx=canvas.getContext("2d");
   signs.forEach((text,i)=>{
-    ctx.save();ctx.translate(0,i*128);
+    const [x,y,w,h]=tile(i);
+    ctx.save();ctx.translate(x,y);ctx.scale(w/384,h/128);
     ctx.fillStyle=["#1d2242","#3443cb","#123144"][i%3];
     ctx.fillRect(0,0,384,128);
     ctx.fillStyle="#ff7351";ctx.fillRect(16,12,10,9);
@@ -247,7 +256,7 @@ void main(){
   gl_FragColor=vec4(mix(c,vec3(.12,.13,.22),fog),1.);
 }`;
 
-export function createScene(canvas,compact){
+export function createScene(canvas,compact,invalidate){
   const gl=canvas.getContext("webgl",{alpha:false,antialias:!compact,powerPreference:"low-power"});
   if(!gl)return null;
   const program=gl.createProgram();
@@ -275,23 +284,41 @@ export function createScene(canvas,compact){
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas());
   for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  let image;
+  function requestPreviews(){
+    image=new Image();
+    image.decoding="async";
+    image.onload=()=>{
+      if(gl.isContextLost())return;
+      gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,image);
+      invalidate();
+    };
+    image.src=new URL("./gallery-previews.webp",import.meta.url).href;
+  }
   const [eye,target,lens]=["eye","target","lens"].map(k=>gl.getUniformLocation(program,k));
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(.12,.13,.22,1);
   return {
     render({at,focus,height,zoom,pan,tilt},small){
+      if(!image && Math.abs(at-3)<1.9)requestPreviews();
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       const ratio=canvas.width/canvas.height;
       const scale=small?Math.min(2.15,ratio*1.72):Math.min(2.5,ratio*1.32);
       gl.uniform3f(lens,scale/ratio,scale,small?0:.46);
-      gl.uniform3f(eye,at*11+focus+1.63+pan,3.26+tilt,zoom);
-      gl.uniform3f(target,at*11+focus,height,0);
+      // Look directly at the display plane when a project is in focus.
+      const wall=Math.max(0,1-Math.abs(at-3)*2);
+      const front=wall*Math.min(1,Math.max(0,(8-zoom)/3));
+      gl.uniform3f(eye,at*11+focus+(1.63+pan)*(1-.9*wall),
+        3.26+tilt+(height-3.26-tilt)*front,zoom);
+      gl.uniform3f(target,at*11+focus,height,-1.595*wall);
       for(let i=0;i<ranges.length;i++){
         if(Math.abs(at-i)<1.55)gl.drawArrays(gl.TRIANGLES,...ranges[i]);
       }
     },
     dispose(){
+      if(image)image.onload=null;
       gl.deleteTexture(texture);gl.deleteBuffer(buffer);
       gl.useProgram(null);gl.deleteProgram(program);
     }
