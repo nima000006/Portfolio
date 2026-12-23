@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/startup.css" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +16,17 @@
   </head>
   <body>
     <div id="root"></div>
+    <div id="startup" role="status" aria-label="Loading Nima Chehreh’s portfolio">
+      <div class="editor" aria-hidden="true">
+        <header><i></i><i></i><i></i><span>Portfolio.tsx</span></header>
+        <div class="source">
+          <div><em>01</em><b>const</b> App = () <b>=&gt;</b> (</div>
+          <div><em>02</em><span class="typing">&lt;Portfolio <b>mode</b>=<strong>"3D"</strong> /&gt;</span></div>
+          <div><em>03</em>);</div>
+        </div>
+        <footer><span>❯</span> npm run dev <small>◈　Building scene</small></footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

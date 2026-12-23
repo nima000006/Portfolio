@@ -13,6 +13,10 @@ const unit=a=>a.map(v=>v/Math.hypot(...a));
 // The first four rows hold 480 × 306 site captures. Reserve two columns
 // below them for the room signs and keep UVs half a pixel inside each tile.
 function tile(label){
+  if(label>=16) {
+    const k=label-16;
+    return [k%12*80,1736+Math.floor(k/12)*80,80,80];
+  }
   const site=label>=3 && label<=10;
   const i=site?label-3:label>10?label-8:label;
   return [i%2*480,site?Math.floor(i/2)*306:1224+Math.floor(i/2)*128,480,site?306:128];
@@ -25,7 +29,7 @@ export function build(compact) {
     const rgb=[color>>16,(color>>8)&255,color&255].map(v=>v/255);
     const [tx,ty,tw,th]=tile(label);
     const vertex=(p,u,v)=>data.push(origin+p[0],p[1],p[2],...n,...rgb,light,
-      label<0?-1:(tx+.5+u*(tw-1))/960,(ty+.5+v*(th-1))/1736);
+      label<0?-1:(tx+.5+u*(tw-1))/960,(ty+.5+v*(th-1))/1896);
     vertex(a,0,1); vertex(b,1,1); vertex(c,1,0);
     if(d){ vertex(c,1,0); vertex(d,0,0); vertex(a,0,1); }
   }
@@ -150,10 +154,15 @@ export function build(compact) {
       monitor(-1.22,3.14,-1.1,2.1,1,1);plant(2.4,1);
     }
     if(i===2){
-      for(let j=0;j<3;j++)ring(0,2.57,.05*j,1.47,.042,aqua,j*Math.PI/3,.38);
-      ball(0,2.57,0,.22,aqua,1);
-      for(let j=0;j<3;j++)box(0,.18+j*.32,0,3.3-j*.34,.26,2.2-j*.24,[ink,blue,ivory][j]);
-      monitor(0,.54,1.13,1.7,.67,2);
+      // A curved bank of keys, one for each logo in the skills list.
+      for(let j=0;j<24;j++){
+        const col=j%6-2.5;
+        const x=col*.79,y=3.67-Math.floor(j/6)*.81,z=col*col*.064;
+        box(x,y,z,.73,.73,.34,ink);
+        box(x,y,z+.18,.69,.69,.04,ink,1,16+j);
+      }
+      box(0,.57,0,4.95,.08,1.4,aqua,1);
+      box(0,.27,0,4.78,.52,1.2,ink);
     }
     if(i===3){
       for(let j=0;j<8;j++){
@@ -200,7 +209,7 @@ export function build(compact) {
 
 function atlas(){
   const canvas=document.createElement("canvas");
-  canvas.width=960;canvas.height=1736;
+  canvas.width=960;canvas.height=1896;
   const ctx=canvas.getContext("2d");
   signs.forEach((text,i)=>{
     const [x,y,w,h]=tile(i);
@@ -215,6 +224,19 @@ function atlas(){
       ctx.fillStyle=["#897bff","#64ffdd","#ff9472"][j];
       ctx.fillRect(16+j*18,82+12*j,70+(i*47+j*43)%207,6);
     }
+    ctx.restore();
+  });
+  // Reuse the same 24-unit Simple Icons paths as the accessible HTML list.
+  // Bake once per route, without a second image download or extra draw calls.
+  document.querySelectorAll('[data-scene="Skills"] svg[data-tech]').forEach((icon,i)=>{
+    const [x,y]=tile(16+i);
+    ctx.save();
+    ctx.fillStyle="#15192c";
+    ctx.fillRect(x,y,80,80);
+    ctx.translate(x+12,y+12);
+    ctx.scale(56/24,56/24);
+    ctx.fillStyle=getComputedStyle(icon).color;
+    icon.querySelectorAll("path").forEach(path=>ctx.fill(new Path2D(path.getAttribute("d"))));
     ctx.restore();
   });
   return canvas;
@@ -310,9 +332,10 @@ export function createScene(canvas,compact,invalidate){
       // Look directly at the display plane when a project is in focus.
       const wall=Math.max(0,1-Math.abs(at-3)*2);
       const front=wall*Math.min(1,Math.max(0,(8-zoom)/3));
-      gl.uniform3f(eye,at*11+focus+(1.63+pan)*(1-.9*wall),
-        3.26+tilt+(height-3.26-tilt)*front,zoom);
-      gl.uniform3f(target,at*11+focus,height,-1.595*wall);
+      const skills=Math.max(0,1-Math.abs(at-2)*2);
+      gl.uniform3f(eye,at*11+focus+(1.63+pan)*(1-.9*wall-.65*skills),
+        3.26+tilt+(height-3.26-tilt)*front-.52*skills,zoom+.42*skills);
+      gl.uniform3f(target,at*11+focus,height+.21*skills,-1.595*wall);
       for(let i=0;i<ranges.length;i++){
         if(Math.abs(at-i)<1.55)gl.drawArrays(gl.TRIANGLES,...ranges[i]);
       }

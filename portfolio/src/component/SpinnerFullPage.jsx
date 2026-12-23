@@ -1,12 +1,4 @@
-import Spinner from "./Spinner";
-import styles from "./SpinnerFullPage.module.css";
-
-function SpinnerFullPage() {
-  return (
-    <div className={styles.spinnerFullpage}>
-      <Spinner />
-    </div>
-  );
+// Keep the initial HTML editor visible until the first route mounts.
+export default function SpinnerFullPage() {
+  return null;
 }
-
-export default SpinnerFullPage;

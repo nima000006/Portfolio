@@ -1,0 +1,37 @@
+#startup {
+  position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 46%,#202844,#0e101c 65%);
+  display:grid;place-items:center;color:#e3eafe;pointer-events:none;
+  font:500 clamp(12px,3.55vw,17px)/1.9 ui-monospace,Consolas,monospace;
+  transition:opacity .28s,visibility .28s;
+}
+#root:not(:empty)+#startup {opacity:0;visibility:hidden}
+#startup .editor {
+  width:min(90vw,29em);border-radius:1em;overflow:hidden;
+  background:#101528;border:1px solid #525b7e;
+  box-shadow:0 6px #272c47,0 30px 80px #060611;
+  transition:transform .32s ease;
+}
+#root:not(:empty)+#startup .editor {transform:perspective(700px) rotateX(18deg) scale(.8)}
+#startup header,#startup footer {display:flex;align-items:center;gap:.55em;padding:.9em 1.4em;background:#1a2037}
+#startup header i {height:.64em;width:.64em;border-radius:50%;background:#ff875e}
+#startup header i+i {background:#ffc962}
+#startup header i:last-of-type {background:#67efcd}
+#startup header span {margin-left:1em;color:#adbaff}
+#startup .source {padding:1.75em 1em;white-space:nowrap}
+#startup em {font-style:normal;color:#8190ad;margin-right:1.25em}
+#startup b {color:#c7a2ff}
+#startup strong,#startup footer span {color:#73efc3}
+#startup .typing {display:inline-block;vertical-align:bottom;color:#ff946a;overflow:hidden;
+  margin-left:1em;border-right:2px solid #ffc08e;width:23ch}
+#startup footer {font-size:.84em;position:relative}
+#startup small {margin-left:auto;color:#8ff4de;font-size:.94em}
+#startup footer::before {content:"";position:absolute;top:0;left:0;width:45%;height:2px;
+  background:linear-gradient(90deg,transparent,#80ffe0,#a8a2ff,transparent)}
+@media(prefers-reduced-motion:no-preference){
+  #startup .typing {animation:write-app 1s steps(23) backwards,blink-app .65s step-end infinite}
+  #startup footer::before {animation:build-app 1.3s linear infinite}
+}
+@keyframes write-app {from{width:0}}
+@keyframes blink-app {50%{border-color:transparent}}
+@keyframes build-app {from{transform:translateX(-100%)}to{transform:translateX(225%)}}
+@media(prefers-reduced-motion:reduce){#startup,#startup .editor{transition:none}}
