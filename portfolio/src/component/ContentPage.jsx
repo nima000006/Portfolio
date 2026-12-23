@@ -1,20 +1,68 @@
-import { useId } from "react";
 /* eslint-disable react/prop-types */
+import { useEffect, useId, useRef, useState } from "react";
+import { useLocation } from "react-router";
+import { profile } from "../profile";
+import Model from "./Model";
+
 export default function ContentPage({ eyebrow, title, intro, children }) {
+  const { pathname } = useLocation();
   const heading = useId();
+  const chapter = useRef(null);
+  const [index,setIndex] = useState(0);
+
+  useEffect(()=>{
+    const section = chapter.current;
+    const cards = [...section.querySelectorAll("article, .rounded-xl, form")];
+    const projects = [...section.querySelectorAll("article")];
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame;
+    function update(){
+      frame = 0;
+      const rect = section.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight) return;
+      const progress = (innerHeight - rect.top)/(innerHeight + rect.height);
+      const animated = !motion.matches && !section.closest(".still");
+      section.style.setProperty("--orbit", (animated ? (progress-.5)*48 : 0)+"deg");
+      section.style.setProperty("--spread", animated ? Math.sin(progress*Math.PI)*16+"em" : "0em");
+      let active = 0;
+      for (const card of cards) {
+        const {top,height} = card.getBoundingClientRect();
+        const pos = (top+height/2)/innerHeight-.5;
+        const tilt = animated ? Math.min(1,Math.max(-1,pos*1.6)) : 0;
+        card.style.setProperty("--tilt", (tilt*9)+"deg");
+        card.style.setProperty("--push", (-Math.abs(tilt)*55)+"px");
+        if (top < innerHeight*.67 && projects.includes(card)) active=projects.indexOf(card);
+      }
+      if(eyebrow==="Portfolio") setIndex(active);
+    }
+    function schedule(){ if(!frame) frame=requestAnimationFrame(update); }
+    function point(event){
+      if(event.pointerType!=="mouse" || motion.matches) return;
+      section.style.setProperty("--yaw", (event.clientX/innerWidth-.5)*18+"deg");
+      section.style.setProperty("--pitch", (.5-event.clientY/innerHeight)*14+"deg");
+    }
+    section.addEventListener("pointermove",point);
+    update();
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule);
+    motion.addEventListener("change",schedule);
+    return ()=>{
+      section.removeEventListener("pointermove",point);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll",schedule);
+      window.removeEventListener("resize",schedule);
+      motion.removeEventListener("change",schedule);
+    };
+  },[eyebrow]);
+
+  const Title = pathname!=="/" || eyebrow==="Home" ? "h1" : "h2";
   return (
-    <section
-      aria-labelledby={heading}
-      className="min-h-[calc(100dvh-3.5rem)] bg-slate-950 px-5 pb-14 pt-8 font-sans text-slate-100 sm:px-8 lg:min-h-dvh lg:px-12 lg:pt-12"
-    >
-      <div className="mx-auto max-w-5xl">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
-          {eyebrow}
-        </p>
-        <h1 id={heading} className="text-4xl font-semibold sm:text-5xl">
-          {title}
-        </h1>
-        {intro && <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">{intro}</p>}
+    <section ref={chapter} aria-labelledby={heading} data-scene={eyebrow} className="chapter">
+      <Model kind={eyebrow} index={index}/>
+      <div className="script">
+        <p className="tag">{eyebrow==="Home" ? profile.role+" / "+profile.location : eyebrow}</p>
+        <Title className="headline" id={heading}>{title}</Title>
+        {intro && <p className="lead">{intro}</p>}
         {children}
       </div>
     </section>
